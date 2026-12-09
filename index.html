@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KeystonePath — Pennsylvania Special Needs Family Navigator</title>
+  <meta name="description" content="Private, browser-only guide for Pennsylvania parents navigating Early Intervention, IEPs, PH-95 Medical Assistance, and county resources by age and diagnosis." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KeystonePath" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: #f4f6fa;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-break { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Action Bar -->
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="KeystonePath Logo" class="w-11 h-11 rounded-xl object-cover bg-white p-0.5 shrink-0" />
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-extrabold text-lg sm:text-xl tracking-tight">KeystonePath</h1>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30">Pennsylvania Only</span>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">Special Needs Family Navigator — Age, Condition &amp; County Roadmap</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="loadDemo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Demo
+        </button>
+        <button type="button" onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium text-xs transition cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Save File
+        </button>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium text-xs transition cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Load File
+          <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
+        </label>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs transition cursor-pointer">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF
+        </button>
+        <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 border border-slate-700 text-xs transition cursor-pointer" title="Reset">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mandatory Non-Medical Disclaimer Banner -->
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+        <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <strong>Informational Guide Only — Not Medical Advice:</strong> KeystonePath helps Pennsylvania families navigate educational, developmental, and community support systems. It does <strong>not</strong> provide medical advice, diagnoses, or clinical recommendations. Always consult your child’s pediatrician, developmental specialist, or licensed care team for medical decisions.
+        </p>
+      </div>
+      <button type="button" id="ack-btn" onclick="toggleDisclaimerAck()" class="no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border"></button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Profile Selector Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 print-break">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-teal-600"></i>
+            1. Tailor Your Pennsylvania Roadmap
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Select your child’s age stage, support category, and PA county to update steps and local resources.</p>
+        </div>
+        <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto no-print">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Saved locally in your browser
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label for="age-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Age / Stage at Diagnosis</label>
+          <select id="age-select" onchange="updateProfile()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-teal-600">
+            <option value="0-3">Birth to Age 3 (Infant/Toddler EI — IFSP)</option>
+            <option value="3-5">Ages 3 to 5 (Preschool EI — IU IEP)</option>
+            <option value="5-13">Ages 5 to 13 (School-Age — ER / IEP / 504)</option>
+            <option value="14-21">Ages 14 to 21 (Transition &amp; Adult Waivers)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="condition-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Primary Condition / Support Track</label>
+          <select id="condition-select" onchange="updateProfile()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-teal-600">
+            <option value="autism">Autism Spectrum Disorder (Act 62 &amp; ASERT)</option>
+            <option value="developmental">Developmental / Speech &amp; Language Delay</option>
+            <option value="intellectual">Intellectual / Developmental Disability (ODP)</option>
+            <option value="behavioral">Behavioral / Mental Health Support</option>
+            <option value="physical">Physical, Motor, Vision, or Hearing Needs</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="county-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Pennsylvania County of Residence</label>
+          <select id="county-select" onchange="updateProfile()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-teal-600"></select>
+        </div>
+      </div>
+
+      <!-- Optional Family Planning Notes -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-slate-100">
+        <div>
+          <label for="child-label" class="block text-[11px] font-semibold text-slate-600 mb-1">Child First Name / Nickname (Optional)</label>
+          <input id="child-label" type="text" oninput="updateMeta()" placeholder="e.g., Leo" class="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div>
+          <label for="school-district" class="block text-[11px] font-semibold text-slate-600 mb-1">School District / IU Coordinator</label>
+          <input id="school-district" type="text" oninput="updateMeta()" placeholder="e.g., Mt. Lebanon SD / AIU3" class="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div>
+          <label for="next-meeting" class="block text-[11px] font-semibold text-slate-600 mb-1">Next Evaluation / IEP / IFSP Date</label>
+          <input id="next-meeting" type="date" oninput="updateMeta()" class="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace: Roadmap Checklist + County Resources -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Step-by-Step Roadmap (7 cols) -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-4 h-4 text-teal-600"></i>
+                2. Your PA Action Checklist
+              </h2>
+              <p id="pathway-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span id="progress-badge" class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">0 / 0 Done</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+            <div id="progress-bar" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div class="flex flex-wrap gap-1.5 mb-4 no-print" id="status-tabs"></div>
+
+          <!-- Checklist Items -->
+          <div id="steps-container" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- Right: County-Dynamic Resources (5 cols) -->
+      <aside class="lg:col-span-5 space-y-4">
+        <!-- Dynamic County Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 print-break">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i>
+              <span id="county-heading">County Resources</span>
+            </h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Live County Match</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Changing your PA county above automatically updates your Intermediate Unit, MH/ID/EI office directory, and local support links.</p>
+
+          <div id="county-resources-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Statewide PA Essentials -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 print-break">
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 flex items-center gap-2 mb-3">
+            <i data-lucide="compass" class="w-4 h-4 text-amber-600"></i>
+            Statewide Pennsylvania Helplines &amp; Portals
+          </h3>
+          <div id="statewide-resources-container" class="space-y-2.5"></div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-200/80 border-t border-slate-300/80 py-5 px-4 sm:px-6 text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <p>
+        <strong class="text-slate-800">Disclaimer &amp; Privacy:</strong> KeystonePath is an informational navigation tool for Pennsylvania families and is <strong>not medical or legal advice</strong>. Always consult licensed clinicians or special education advocates for individual guidance. All notes and checklist progress stay locally in your browser.
+      </p>
+      <span class="text-[11px] text-slate-500 font-medium shrink-0">KeystonePath • PA</span>
+    </div>
+  </footer>
+
+  <!-- In-Page Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 class="font-bold text-base text-slate-900">Reset Checklist &amp; Notes?</h3>
+      <p class="text-xs text-slate-600 mt-1.5">This clears your saved progress, notes, and county selection in this browser. Export a JSON backup first if you want to keep a copy.</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button type="button" onclick="closeResetModal()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Cancel</button>
+        <button type="button" onclick="confirmReset()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white cursor-pointer">Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 no-print"></div>
+
+  <script>
+    const STORAGE_KEY = 'keystonepath_pa_v1';
+
+    // All 29 Pennsylvania Intermediate Units grounded via PaTTAN & PennData
+    const IU_DATA = {
+      1:  { name: 'Intermediate Unit 1 (IU1)', counties: 'Fayette, Greene, Washington', url: 'https://www.iu1.org/' },
+      2:  { name: 'Pittsburgh-Mt. Oliver IU 2', counties: 'Allegheny (Pittsburgh Public Schools)', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      3:  { name: 'Allegheny Intermediate Unit (AIU 3)', counties: 'Allegheny (suburban districts)', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      4:  { name: 'Midwestern Intermediate Unit IV (MIU 4)', counties: 'Butler, Lawrence, Mercer', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      5:  { name: 'Northwest Tri-County IU 5', counties: 'Crawford, Erie, Warren', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      6:  { name: 'Riverview Intermediate Unit 6', counties: 'Clarion, Forest, Jefferson, Venango', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      7:  { name: 'Westmoreland Intermediate Unit 7', counties: 'Westmoreland', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      8:  { name: 'Appalachia Intermediate Unit 8', counties: 'Bedford, Blair, Cambria, Somerset', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      9:  { name: 'Seneca Highlands IU 9', counties: 'Cameron, Elk, McKean, Potter', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      10: { name: 'Central Intermediate Unit 10', counties: 'Centre, Clearfield, Clinton', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      11: { name: 'Tuscarora Intermediate Unit 11', counties: 'Fulton, Huntingdon, Juniata, Mifflin', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      12: { name: 'Lincoln Intermediate Unit 12', counties: 'Adams, Franklin, York', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      13: { name: 'Lancaster-Lebanon IU 13', counties: 'Lancaster, Lebanon', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      14: { name: 'Berks County Intermediate Unit (BCIU 14)', counties: 'Berks', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      15: { name: 'Capital Area Intermediate Unit (CAIU 15)', counties: 'Cumberland, Dauphin, Perry', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      16: { name: 'Central Susquehanna IU 16 (CSIU)', counties: 'Columbia, Montour, Northumberland, Snyder, Union', url: 'https://www.csiu.org/about/pas-intermediate-units' },
+      17: { name: 'BLaST Intermediate Unit 17', counties: 'Bradford, Lycoming, Sullivan, Tioga', url: 'https://www.iu17.org/pa-intermediate-units/' },
+      18: { name: 'Luzerne Intermediate Unit 18', counties: 'Luzerne, Wyoming', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      19: { name: 'Northeastern Educational IU 19', counties: 'Lackawanna, Susquehanna, Wayne', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      20: { name: 'Colonial Intermediate Unit 20', counties: 'Monroe, Northampton, Pike', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      21: { name: 'Carbon Lehigh Intermediate Unit 21', counties: 'Carbon, Lehigh', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      22: { name: 'Bucks County Intermediate Unit 22', counties: 'Bucks', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      23: { name: 'Montgomery County Intermediate Unit 23', counties: 'Montgomery', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      24: { name: 'Chester County Intermediate Unit 24', counties: 'Chester', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      25: { name: 'Delaware County Intermediate Unit 25', counties: 'Delaware', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      26: { name: 'Philadelphia Intermediate Unit 26', counties: 'Philadelphia (School District of Philadelphia)', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      27: { name: 'Beaver Valley Intermediate Unit 27', counties: 'Beaver', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      28: { name: 'ARIN Intermediate Unit 28', counties: 'Armstrong, Indiana', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' },
+      29: { name: 'Schuylkill Intermediate Unit 29', counties: 'Schuylkill', url: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory' }
+    };
+
+    // All 67 PA Counties mapped to their Intermediate Unit(s) and ASERT region
+    const PA_COUNTIES = {
+      'Adams': { ius: [12], region: 'Central' },
+      'Allegheny': { ius: [3, 2], region: 'Western' },
+      'Armstrong': { ius: [28], region: 'Western' },
+      'Beaver': { ius: [27], region: 'Western' },
+      'Bedford': { ius: [8], region: 'Central' },
+      'Berks': { ius: [14], region: 'Eastern' },
+      'Blair': { ius: [8], region: 'Central' },
+      'Bradford': { ius: [17], region: 'Central' },
+      'Bucks': { ius: [22], region: 'Eastern' },
+      'Butler': { ius: [4], region: 'Western' },
+      'Cambria': { ius: [8], region: 'Western' },
+      'Cameron': { ius: [9], region: 'Western' },
+      'Carbon': { ius: [21], region: 'Eastern' },
+      'Centre': { ius: [10], region: 'Central' },
+      'Chester': { ius: [24], region: 'Eastern' },
+      'Clarion': { ius: [6], region: 'Western' },
+      'Clearfield': { ius: [10], region: 'Western' },
+      'Clinton': { ius: [10], region: 'Central' },
+      'Columbia': { ius: [16], region: 'Central' },
+      'Crawford': { ius: [5], region: 'Western' },
+      'Cumberland': { ius: [15], region: 'Central' },
+      'Dauphin': { ius: [15], region: 'Central' },
+      'Delaware': { ius: [25], region: 'Eastern' },
+      'Elk': { ius: [9], region: 'Western' },
+      'Erie': { ius: [5], region: 'Western' },
+      'Fayette': { ius: [1], region: 'Western' },
+      'Forest': { ius: [6], region: 'Western' },
+      'Franklin': { ius: [12], region: 'Central' },
+      'Fulton': { ius: [11], region: 'Central' },
+      'Greene': { ius: [1], region: 'Western' },
+      'Huntingdon': { ius: [11], region: 'Central' },
+      'Indiana': { ius: [28], region: 'Western' },
+      'Jefferson': { ius: [6], region: 'Western' },
+      'Juniata': { ius: [11], region: 'Central' },
+      'Lackawanna': { ius: [19], region: 'Eastern' },
+      'Lancaster': { ius: [13], region: 'Central' },
+      'Lawrence': { ius: [4], region: 'Western' },
+      'Lebanon': { ius: [13], region: 'Central' },
+      'Lehigh': { ius: [21], region: 'Eastern' },
+      'Luzerne': { ius: [18], region: 'Eastern' },
+      'Lycoming': { ius: [17], region: 'Central' },
+      'McKean': { ius: [9], region: 'Western' },
+      'Mercer': { ius: [4], region: 'Western' },
+      'Mifflin': { ius: [11], region: 'Central' },
+      'Monroe': { ius: [20], region: 'Eastern' },
+      'Montgomery': { ius: [23], region: 'Eastern' },
+      'Montour': { ius: [16], region: 'Central' },
+      'Northampton': { ius: [20], region: 'Eastern' },
+      'Northumberland': { ius: [16], region: 'Central' },
+      'Perry': { ius: [15], region: 'Central' },
+      'Philadelphia': { ius: [26], region: 'Eastern' },
+      'Pike': { ius: [20], region: 'Eastern' },
+      'Potter': { ius: [9], region: 'Western' },
+      'Schuylkill': { ius: [29], region: 'Eastern' },
+      'Snyder': { ius: [16], region: 'Central' },
+      'Somerset': { ius: [8], region: 'Western' },
+      'Sullivan': { ius: [17], region: 'Central' },
+      'Susquehanna': { ius: [19], region: 'Eastern' },
+      'Tioga': { ius: [17], region: 'Central' },
+      'Union': { ius: [16], region: 'Central' },
+      'Venango': { ius: [6], region: 'Western' },
+      'Warren': { ius: [5], region: 'Western' },
+      'Washington': { ius: [1], region: 'Western' },
+      'Wayne': { ius: [19], region: 'Eastern' },
+      'Westmoreland': { ius: [7], region: 'Western' },
+      'Wyoming': { ius: [18], region: 'Eastern' },
+      'York': { ius: [12], region: 'Central' }
+    };
+
+    const AGE_LABELS = {
+      '0-3': 'Birth to Age 3 (Infant/Toddler Early Intervention)',
+      '3-5': 'Ages 3 to 5 (Preschool Early Intervention)',
+      '5-13': 'Ages 5 to 13 (School-Age IEP / 504)',
+      '14-21': 'Ages 14 to 21 (Secondary Transition & Adult Waivers)'
+    };
+
+    const CONDITION_LABELS = {
+      'autism': 'Autism Spectrum Disorder',
+      'developmental': 'Developmental / Speech & Language Delay',
+      'intellectual': 'Intellectual / Developmental Disability',
+      'behavioral': 'Behavioral / Mental Health Support',
+      'physical': 'Physical, Motor, Vision, or Hearing Needs'
+    };
+
+    function buildRoadmapSteps(age, condition, county) {
+      const ius = PA_COUNTIES[county].ius.map(id => IU_DATA[id].name).join(' / ');
+      const steps = [];
+
+      // 1. Gather records (universal first step)
+      steps.push({
+        id: 'records',
+        priority: 'Start Here',
+        title: 'Organize Evaluation Reports & Diagnosis Summary',
+        summary: 'Keep a single folder (digital or binder) with your child’s diagnostic evaluation, pediatrician summary, and therapy notes.',
+        tip: 'PA agencies, schools, and Medical Assistance reviewers look for signed evaluations from licensed clinicians describing functional needs—not just a diagnosis code.',
+        linkLabel: 'PEAL Center Parent Resources',
+        linkUrl: 'https://pealcenter.org/resources/resources.html'
+      });
+
+      // 2. Age-specific PA educational/developmental system
+      if (age === '0-3') {
+        steps.push({
+          id: 'ei-connect',
+          priority: 'Priority 1',
+          title: 'Call PA CONNECT Helpline (1-800-692-7288) for Infant/Toddler EI',
+          summary: `Request a free developmental evaluation through ${county} County Early Intervention.`,
+          tip: 'No doctor referral is required. PA Early Intervention (Birth–3) provides coaching and therapies at home or childcare at no cost to families regardless of income, leading to an IFSP.',
+          linkLabel: 'PA DHS Early Intervention Services',
+          linkUrl: 'https://www.pa.gov/agencies/dhs/resources/early-learning-child-care/early-intervention-services'
+        });
+      } else if (age === '3-5') {
+        steps.push({
+          id: 'preschool-iu',
+          priority: 'Priority 1',
+          title: `Contact ${ius} for Preschool Early Intervention`,
+          summary: `Request a multidisciplinary evaluation for a Preschool IEP in ${county} County.`,
+          tip: 'At age 3, services shift from County Infant/Toddler EI to your regional Intermediate Unit (IU). Ask about speech, OT, PT, or specialized preschool support.',
+          linkLabel: 'PaTTAN Early Intervention (EITA)',
+          linkUrl: 'https://www.pattan.net/Collaborative-Partnerships/Early-Intervention'
+        });
+      } else if (age === '5-13') {
+        steps.push({
+          id: 'school-er',
+          priority: 'Priority 1',
+          title: 'Submit a Written Request for a School District Evaluation (ER)',
+          summary: 'Email your child’s school principal and Special Education Director requesting an Evaluation Report (ER) for an IEP or Section 504 Plan.',
+          tip: 'In Pennsylvania, verbal requests do not start the legal clock. Send a dated written request; once you sign the Permission to Evaluate (PTE), the district generally has 60 calendar days (excluding summer break) to complete it.',
+          linkLabel: 'PEAL Center Special Education Guide',
+          linkUrl: 'https://pealcenter.org/what-we-do/parents.html'
+        });
+      } else {
+        steps.push({
+          id: 'transition-iep',
+          priority: 'Priority 1',
+          title: 'Update IEP Transition Plan & Connect with IU Transition Consultant',
+          summary: `Ensure post-high school employment, college, or independent living goals are active with ${ius}.`,
+          tip: 'Pennsylvania requires IEP transition planning to begin by age 14. Ask your IEP team to invite your IU Transition Consultant and Office of Vocational Rehabilitation (OVR) counselor.',
+          linkLabel: 'PaTTAN Secondary Transition Directory',
+          linkUrl: 'https://www.pattan.net/Post-School-Outcomes/Secondary-Transition/Tac-Secondary-Transitions-Directory'
+        });
+      }
+
+      // 3. PA Medical Assistance PH-95 (if under 18) or Adult MA/Waiver
+      if (age !== '14-21') {
+        steps.push({
+          id: 'ph95-ma',
+          priority: 'Financial / Coverage',
+          title: 'Check Pennsylvania Medical Assistance (PH-95 Category)',
+          summary: 'Apply for PA Medicaid for Children with Special Needs (PH-95), which excludes parental income for qualifying children under 18.',
+          tip: 'Even if your family has private insurance or higher household income, PH-95 can act as secondary coverage for therapies and copays. Many County Assistance Offices ask for an SSI financial denial letter first; mark "Child with Disability Category PH-95" on COMPASS.',
+          linkLabel: 'PA DHS PH-95 Official Guide',
+          linkUrl: 'https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-children-special-needs-ph95'
+        });
+      } else {
+        steps.push({
+          id: 'adult-ma-waiver',
+          priority: 'Financial / Coverage',
+          title: 'Review PH-95 (Under 18) & Adult ODP Waiver Planning (Age 18+)',
+          summary: 'If under 18, check PH-95; if approaching 18, prepare for adult Medicaid/SSI and ODP Waiver registration.',
+          tip: 'Register early with your County MH/ID office so your young adult is assessed for PA Office of Developmental Programs (ODP) waivers (PFDS, Community Living, Consolidated, or Adult Autism Waiver).',
+          linkLabel: 'PA DHS PH-95 & Medicaid Info',
+          linkUrl: 'https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-children-special-needs-ph95'
+        });
+      }
+
+      // 4. County MH/ID/EI Office registration
+      steps.push({
+        id: 'county-mhid',
+        priority: 'County Support',
+        title: `Connect with ${county} County MH/ID/EI Office`,
+        summary: 'Inquire about Supports Coordination, family-driven funds, and PA ODP waiver eligibility.',
+        tip: 'County Mental Health/Intellectual Disabilities (MH/ID) offices assign a Supports Coordinator who helps families navigate local providers and state-funded supports.',
+        linkLabel: 'PA DHS County MH/ID Directory',
+        linkUrl: 'https://www.pa.gov/agencies/dhs/contact/county-mh-id-offices'
+      });
+
+      // 5. Condition-specific step
+      if (condition === 'autism') {
+        steps.push({
+          id: 'autism-act62',
+          priority: 'Condition Track',
+          title: 'Explore PA Act 62 Coverage & ASERT Regional Resources',
+          summary: 'Verify commercial insurance autism benefits (Act 62) and browse county-filtered autism supports on PAAutism.org.',
+          tip: 'PA Act 62 requires many commercial health plans to cover autism diagnostic and behavioral services (like ABA) for children under 21. ASERT also offers a free helpline at 877-231-4244.',
+          linkLabel: 'PA DHS Autism Services & Act 62',
+          linkUrl: 'https://www.pa.gov/agencies/dhs/resources/intellectual-disabilities-autism/autism-services'
+        });
+      } else if (condition === 'intellectual') {
+        steps.push({
+          id: 'odp-hcsis',
+          priority: 'Condition Track',
+          title: 'Search Licensed Providers in PA HCSIS Directory',
+          summary: 'Look up local ODP-approved providers for respite, in-home supports, and day programs.',
+          tip: 'Use PA’s Home and Community Services Information System (HCSIS) Services & Supports Directory or call the ODP Helpline (1-888-565-9435).',
+          linkLabel: 'PA DHS ID/Autism Provider Finder',
+          linkUrl: 'https://www.pa.gov/agencies/dhs/resources/intellectual-disabilities-autism/intellectual-disabilities-services/intellectual-disabilities-find-provider'
+        });
+      } else if (condition === 'behavioral') {
+        steps.push({
+          id: 'ibhs-behavioral',
+          priority: 'Condition Track',
+          title: 'Ask About Intensive Behavioral Health Services (IBHS) & 504/IEP Supports',
+          summary: 'Coordinate behavioral health evaluations with school-based Positive Behavior Support Plans (PBSP).',
+          tip: 'If your child qualifies for PA Medical Assistance (including PH-95), Behavioral HealthChoices managed care plans can authorize IBHS in home, school, or community settings.',
+          linkLabel: 'PEAL Positive Behavior Support Tips',
+          linkUrl: 'https://pealcenter.org/resources/resources.html'
+        });
+      } else if (condition === 'physical') {
+        steps.push({
+          id: 'at-accommodations',
+          priority: 'Condition Track',
+          title: 'Request Assistive Technology, PT/OT & Accessibility Accommodations',
+          summary: 'Ensure mobility, seating, vision/hearing devices, and nursing/medical plans are written into the IFSP, IEP, or 504 Plan.',
+          tip: 'Pennsylvania Intermediate Units and PaTTAN offer specialized Assistive Technology lending libraries and vision/hearing consultation for public school and preschool students.',
+          linkLabel: 'PaTTAN Statewide Resources',
+          linkUrl: 'https://www.pattan.net/Collaborative-Partnerships/Early-Intervention'
+        });
+      } else {
+        steps.push({
+          id: 'dev-monitoring',
+          priority: 'Condition Track',
+          title: 'Track Speech, OT & Developmental Milestones Between Reviews',
+          summary: 'Log progress every 4–6 weeks so you have concrete examples for IFSP/IEP team meetings.',
+          tip: 'If your child is approaching age 3 or age 5, ask your service coordinator at least 6 months ahead about the formal transition meeting.',
+          linkLabel: 'PaTTAN Early Intervention',
+          linkUrl: 'https://www.pattan.net/Collaborative-Partnerships/Early-Intervention'
+        });
+      }
+
+      // 6. Parent Advocacy / Peer Support
+      steps.push({
+        id: 'peal-advocacy',
+        priority: 'Parent Support',
+        title: 'Connect with PEAL Center Family Resource Specialists (Free)',
+        summary: 'Call 1-866-950-1040 or join a free virtual training on PA special education rights and waivers.',
+        tip: 'PEAL is Pennsylvania’s federally funded Parent Training & Information Center—run by parents of children with disabilities who offer free, confidential guidance.',
+        linkLabel: 'Visit PEAL Center',
+        linkUrl: 'https://pealcenter.org/'
+      });
+
+      return steps;
+    }
+
+    let state = {
+      age: '3-5',
+      condition: 'autism',
+      county: 'Allegheny',
+      childLabel: '',
+      schoolDistrict: '',
+      nextMeeting: '',
+      disclaimerAck: false,
+      statusFilter: 'All',
+      stepStates: {}, // { stepId: 'todo' | 'in_progress' | 'done' }
+      stepNotes: {},  // { stepId: 'text' }
+      expandedTips: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function initCountyDropdown() {
+      const sel = document.getElementById('county-select');
+      const counties = Object.keys(PA_COUNTIES).sort();
+      sel.innerHTML = counties.map(c => `<option value="${c}">${c} County</option>`).join('');
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('age-select').value = state.age;
+      document.getElementById('condition-select').value = state.condition;
+      document.getElementById('county-select').value = state.county;
+      document.getElementById('child-label').value = state.childLabel || '';
+      document.getElementById('school-district').value = state.schoolDistrict || '';
+      document.getElementById('next-meeting').value = state.nextMeeting || '';
+    }
+
+    function updateProfile() {
+      state.age = document.getElementById('age-select').value;
+      state.condition = document.getElementById('condition-select').value;
+      state.county = document.getElementById('county-select').value;
+      saveState();
+      renderAll();
+    }
+
+    function updateMeta() {
+      state.childLabel = document.getElementById('child-label').value;
+      state.schoolDistrict = document.getElementById('school-district').value;
+      state.nextMeeting = document.getElementById('next-meeting').value;
+      saveState();
+    }
+
+    function toggleDisclaimerAck() {
+      state.disclaimerAck = !state.disclaimerAck;
+      saveState();
+      renderDisclaimerBtn();
+    }
+
+    function renderDisclaimerBtn() {
+      const btn = document.getElementById('ack-btn');
+      if (state.disclaimerAck) {
+        btn.className = 'no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border bg-emerald-600 text-white border-emerald-700';
+        btn.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Understood';
+      } else {
+        btn.className = 'no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border bg-white text-amber-900 border-amber-300 hover:bg-amber-100';
+        btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i> I Understand';
+      }
+      lucide.createIcons();
+    }
+
+    function cycleStepStatus(stepId, nextStatus) {
+      state.stepStates[stepId] = nextStatus;
+      saveState();
+      renderChecklist();
+    }
+
+    function toggleTip(stepId) {
+      state.expandedTips[stepId] = !state.expandedTips[stepId];
+      renderChecklist();
+    }
+
+    function updateStepNote(stepId, val) {
+      state.stepNotes[stepId] = val;
+      saveState();
+    }
+
+    function setStatusFilter(f) {
+      state.statusFilter = f;
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const steps = buildRoadmapSteps(state.age, state.condition, state.county);
+      const counts = { All: steps.length, todo: 0, in_progress: 0, done: 0 };
+      steps.forEach(s => {
+        const st = state.stepStates[s.id] || 'todo';
+        counts[st]++;
+      });
+
+      document.getElementById('pathway-subtitle').textContent = `${AGE_LABELS[state.age]} • ${CONDITION_LABELS[state.condition]}`;
+      document.getElementById('progress-badge').textContent = `${counts.done} / ${steps.length} Done`;
+      const pct = steps.length ? Math.round((counts.done / steps.length) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const tabs = [
+        { key: 'All', label: `All (${counts.All})` },
+        { key: 'todo', label: `To Do (${counts.todo})` },
+        { key: 'in_progress', label: `In Progress (${counts.in_progress})` },
+        { key: 'done', label: `Done (${counts.done})` }
+      ];
+      document.getElementById('status-tabs').innerHTML = tabs.map(t => {
+        const active = state.statusFilter === t.key;
+        return `<button type="button" onclick="setStatusFilter('${t.key}')" class="px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${t.label}</button>`;
+      }).join('');
+
+      const filtered = steps.filter(s => state.statusFilter === 'All' || (state.stepStates[s.id] || 'todo') === state.statusFilter);
+      const container = document.getElementById('steps-container');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">No steps in this filter view.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((step, idx) => {
+        const st = state.stepStates[step.id] || 'todo';
+        const tipOpen = !!state.expandedTips[step.id];
+        const note = (state.stepNotes[step.id] || '').replace(/"/g, '&quot;');
+        const borderCls = st === 'done' ? 'border-emerald-200 bg-emerald-50/30' : st === 'in_progress' ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200 bg-white';
+
+        return `
+          <div class="rounded-xl border ${borderCls} p-4 transition print-break">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-slate-100 text-slate-700">${step.priority}</span>
+                  <h3 class="font-bold text-sm text-slate-900 ${st === 'done' ? 'line-through text-slate-500' : ''}">${step.title}</h3>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">${step.summary}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0 no-print">
+                <button type="button" onclick="cycleStepStatus('${step.id}', 'todo')" class="px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${st === 'todo' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">To Do</button>
+                <button type="button" onclick="cycleStepStatus('${step.id}', 'in_progress')" class="px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${st === 'in_progress' ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Active</button>
+                <button type="button" onclick="cycleStepStatus('${step.id}', 'done')" class="px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${st === 'done' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Done</button>
+              </div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleTip('${step.id}')" class="no-print inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900 cursor-pointer">
+                  <i data-lucide="${tipOpen ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+                  ${tipOpen ? 'Hide PA Tip' : 'How to Do This in PA'}
+                </button>
+                <a href="${step.linkUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-teal-700 underline decoration-slate-300">
+                  ${step.linkLabel} <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+
+            ${tipOpen ? `
+              <div class="mt-2.5 p-3 rounded-lg bg-teal-50/70 border border-teal-100 text-xs text-teal-950 leading-relaxed">
+                <strong>PA Navigation Tip:</strong> ${step.tip}
+              </div>
+            ` : ''}
+
+            <div class="mt-2.5">
+              <input type="text" value="${note}" oninput="updateStepNote('${step.id}', this.value)" placeholder="Add personal notes, contact name, or confirmation #..." class="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:bg-white focus:ring-2 focus:ring-teal-600" />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderCountyResources() {
+      const cName = state.county;
+      const cInfo = PA_COUNTIES[cName];
+      document.getElementById('county-heading').textContent = `${cName} County Resources`;
+
+      const iuCards = cInfo.ius.map(iuNum => {
+        const iu = IU_DATA[iuNum];
+        return `
+          <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-200">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teal-800">Assigned Intermediate Unit (IU ${iuNum})</span>
+                <h4 class="font-bold text-sm text-slate-900 mt-0.5">${iu.name}</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Serves: ${iu.counties}</p>
+                <p class="text-[11px] text-slate-500 mt-1">Handles Preschool Early Intervention (ages 3–5) &amp; school-age special education technical support.</p>
+              </div>
+            </div>
+            <a href="${iu.url}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:underline">
+              Open IU &amp; Transition Contacts <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      const countySpecificCards = `
+        ${iuCards}
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">${cName} County Human Services</span>
+          <h4 class="font-bold text-sm text-slate-900 mt-0.5">${cName} County MH/ID/EI Office</h4>
+          <p class="text-xs text-slate-600 mt-0.5">Local intake for Infant/Toddler Early Intervention, Supports Coordination, and PA ODP Developmental Waivers.</p>
+          <a href="https://www.pa.gov/agencies/dhs/contact/county-mh-id-offices" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline">
+            Find ${cName} County Office Address &amp; Phone <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">ASERT ${cInfo.region} PA Region</span>
+          <h4 class="font-bold text-sm text-slate-900 mt-0.5">Community &amp; Support Groups (${cName} County)</h4>
+          <p class="text-xs text-slate-600 mt-0.5">Filter local support groups, social clubs, and county contacts on PAAutism.org by selecting <strong>${cName} County</strong>.</p>
+          <a href="https://paautism.org/resources/" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline">
+            Search ASERT Resources for ${cName} <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+      `;
+
+      document.getElementById('county-resources-container').innerHTML = countySpecificCards;
+
+      const statewide = [
+        {
+          name: 'PA CONNECT Helpline (Early Intervention)',
+          detail: '1-800-692-7288 — Free referrals for Birth–5 developmental screenings',
+          url: 'https://www.pa.gov/agencies/dhs/resources/early-learning-child-care/early-intervention-services'
+        },
+        {
+          name: 'PEAL Center (PA Parent Training & Info)',
+          detail: '1-866-950-1040 — Free IEP, 504 & healthcare advocacy coaching',
+          url: 'https://pealcenter.org/'
+        },
+        {
+          name: 'PA Medicaid for Special Needs (PH-95)',
+          detail: '1-866-550-4355 — Medical Assistance excluding parental income (under 18)',
+          url: 'https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-children-special-needs-ph95'
+        },
+        {
+          name: 'PA ODP & Autism Helpline (ASERT)',
+          detail: 'ODP: 1-888-565-9435 • ASERT: 877-231-4244 — Waivers & Act 62 info',
+          url: 'https://www.pa.gov/agencies/dhs/resources/intellectual-disabilities-autism/autism-services'
+        },
+        {
+          name: 'PaTTAN Early Intervention & Special Ed',
+          detail: 'Statewide training, family guides & IU technical assistance',
+          url: 'https://www.pattan.net/Collaborative-Partnerships/Early-Intervention'
+        }
+      ];
+
+      document.getElementById('statewide-resources-container').innerHTML = statewide.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/30 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-xs text-slate-900">${item.name}</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-0.5">${item.detail}</p>
+        </a>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      syncInputsFromState();
+      renderDisclaimerBtn();
+      renderChecklist();
+      renderCountyResources();
+    }
+
+    function loadDemo() {
+      state = {
+        age: '3-5',
+        condition: 'autism',
+        county: 'Allegheny',
+        childLabel: 'Maya',
+        schoolDistrict: 'Mt. Lebanon SD / AIU 3',
+        nextMeeting: '2027-01-15',
+        disclaimerAck: true,
+        statusFilter: 'All',
+        stepStates: {
+          'records': 'done',
+          'preschool-iu': 'in_progress',
+          'ph95-ma': 'todo'
+        },
+        stepNotes: {
+          'records': 'Developmental pediatrician eval signed 11/2026',
+          'preschool-iu': 'Called AIU 3 Preschool EI intake; waiting on eval date'
+        },
+        expandedTips: { 'ph95-ma': true }
+      };
+      saveState();
+      renderAll();
+      showToast('Loaded sample PA family roadmap (Allegheny County, Ages 3–5)');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `keystonepath_${state.county.toLowerCase()}_backup.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Saved KeystonePath JSON backup');
+    }
+
+    function importJSON(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.county || !PA_COUNTIES[parsed.county]) throw new Error('Invalid file');
+          state = { ...state, ...parsed };
+          saveState();
+          renderAll();
+          showToast('Restored KeystonePath backup');
+        } catch (e) {
+          showToast('Could not read backup file');
+        }
+      };
+      reader.readAsText(file);
+      evt.target.value = '';
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state = {
+        age: '0-3',
+        condition: 'developmental',
+        county: 'Allegheny',
+        childLabel: '',
+        schoolDistrict: '',
+        nextMeeting: '',
+        disclaimerAck: false,
+        statusFilter: 'All',
+        stepStates: {},
+        stepNotes: {},
+        expandedTips: {}
+      };
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast('Checklist and notes cleared');
+    }
+
+    initCountyDropdown();
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
